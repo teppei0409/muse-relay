@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+</head>
+<body>
+<script>
+(function () {
+  var t = new URLSearchParams(location.search).get("t");
+  if (t && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(t)) {
+    setTimeout(function () { location.href = "hatch://thread/" + t; }, 600);
+  }
+})();
+</script>
+</body>
+</html>
