@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
 <title></title>
-</head>
-<body>
+<style>html,body{margin:0;padding:0;background:#121212;}</style>
 <script>
 (function () {
   var t = new URLSearchParams(location.search).get("t");
-  if (t && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(t)) {
-    setTimeout(function () { location.href = "hatch://thread/" + t; }, 600);
+  var ok = t && /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(t);
+  if (ok) {
+    location.replace("hatch://thread/" + t);
+    setTimeout(function () { location.replace("hatch://thread/" + t); }, 400);
   }
 })();
 </script>
+</head>
+<body>
 </body>
 </html>
